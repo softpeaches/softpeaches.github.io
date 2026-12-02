@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>polyxbpm.party</title>
+  <style>
+    :root {
+      --bg-void: #070811;
+      --bg-panel: rgba(14, 17, 34, 0.72);
+      --text-main: #f3f5ff;
+      --text-muted: #9aa2c7;
+      --neon-cyan: #38f2ff;
+      --neon-pink: #ff4fd8;
+      --neon-amber: #ff9e44;
+      --border-glow: rgba(56, 242, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Ambient neon rhythm lanes & glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 25%, rgba(56, 242, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 78% 72%, rgba(255, 79, 216, 0.14), transparent 48%),
+        radial-gradient(circle at 55% 45%, rgba(255, 158, 68, 0.07), transparent 55%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 78px,
+          rgba(56, 242, 255, 0.14) 79px,
+          transparent 80px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          transparent 0,
+          transparent 118px,
+          rgba(255, 79, 216, 0.08) 119px,
+          transparent 120px
+        );
+      animation: pulseDrift 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseDrift {
+      0% {
+        transform: translateY(0px);
+        opacity: 0.18;
+      }
+      100% {
+        transform: translateY(-18px);
+        opacity: 0.28;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: clamp(2rem, 6vw, 3.75rem);
+      box-shadow:
+        0 0 0 1px rgba(255, 79, 216, 0.08),
+        0 24px 70px rgba(0, 0, 0, 0.65),
+        0 0 48px rgba(56, 242, 255, 0.08);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-pink);
+      box-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+      animation: blinkBeat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes blinkBeat {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1.tagline {
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.75rem;
+      background: linear-gradient(120deg, #ffffff 10%, var(--neon-cyan) 55%, var(--neon-pink) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .copy {
+      font-size: clamp(1.02rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      height: 1px;
+      border: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(56, 242, 255, 0.45),
+        rgba(255, 79, 216, 0.45),
+        transparent
+      );
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .domain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+    }
+
+    .signal {
+      color: var(--neon-amber);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="Coming Soon">
+      <div class="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Coming Soon</span>
+      </div>
+
+      <h1 class="tagline">Where time bends into light—and every strike wakes the dark.</h1>
+
+      <p class="copy">
+        A quiet fracture in the clock. Two pulses drifting out of phase until the air hums, falling notes trace phantom lanes, and every strike dissolves the grid into sound.
+      </p>
+
+      <hr class="divider" />
+
+      <div class="footer-line">
+        <span class="domain">polyxbpm.party</span>
+        <span class="signal">tuning the static before the measure locks in.</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
